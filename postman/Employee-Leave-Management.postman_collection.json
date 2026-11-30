@@ -1,0 +1,77 @@
+{
+  "info": {
+    "_postman_id": "e73f6018-7ac4-4d6c-a050-89a3a77efee0",
+    "name": "Employee Leave Management API",
+    "description": "NestJS API requests. Register/login first; login saves the JWT to the collection variable {{token}}. Protected requests use Bearer auth.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "employeeId", "value": "1" },
+    { "key": "leaveTypeId", "value": "1" },
+    { "key": "leaveRequestId", "value": "1" },
+    { "key": "approvalId", "value": "1" },
+    { "key": "notificationId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"FirstName\": \"Alex\",\n  \"LastName\": \"Santos\",\n  \"Email\": \"alex@example.com\",\n  \"Password\": \"Password123\",\n  \"Department\": \"IT\",\n  \"Position\": \"Developer\"\n}" }, "url": "{{baseUrl}}/auth/register" } },
+        { "name": "Login (saves token)", "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["const data = pm.response.json();", "if (data.access_token) pm.collectionVariables.set('token', data.access_token);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"Email\": \"alex@example.com\",\n  \"Password\": \"Password123\"\n}" }, "url": "{{baseUrl}}/auth/login" } }
+      ]
+    },
+    {
+      "name": "Employees (Bearer token)",
+      "item": [
+        { "name": "Create employee", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"FirstName\": \"Jamie\",\n  \"LastName\": \"Reyes\",\n  \"Email\": \"jamie@example.com\",\n  \"Password\": \"Password123\",\n  \"Department\": \"HR\",\n  \"Position\": \"Manager\",\n  \"Role\": \"Manager\"\n}" }, "url": "{{baseUrl}}/employees" } },
+        { "name": "List employees", "request": { "method": "GET", "url": "{{baseUrl}}/employees" } },
+        { "name": "Get employee", "request": { "method": "GET", "url": "{{baseUrl}}/employees/{{employeeId}}" } },
+        { "name": "Update employee", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"Department\": \"Operations\"\n}" }, "url": "{{baseUrl}}/employees/{{employeeId}}" } },
+        { "name": "Delete employee", "request": { "method": "DELETE", "url": "{{baseUrl}}/employees/{{employeeId}}" } }
+      ]
+    },
+    {
+      "name": "Leave Types (Bearer token)",
+      "item": [
+        { "name": "Create leave type", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"LeaveTypeName\": \"Personal\",\n  \"Description\": \"Personal leave\",\n  \"MaxDays\": 5\n}" }, "url": "{{baseUrl}}/leave-types" } },
+        { "name": "List leave types", "request": { "method": "GET", "url": "{{baseUrl}}/leave-types" } },
+        { "name": "Get leave type", "request": { "method": "GET", "url": "{{baseUrl}}/leave-types/{{leaveTypeId}}" } },
+        { "name": "Update leave type", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"MaxDays\": 7\n}" }, "url": "{{baseUrl}}/leave-types/{{leaveTypeId}}" } },
+        { "name": "Delete leave type", "request": { "method": "DELETE", "url": "{{baseUrl}}/leave-types/{{leaveTypeId}}" } }
+      ]
+    },
+    {
+      "name": "Leave Requests (Bearer token)",
+      "item": [
+        { "name": "Create leave request", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"EmployeeID\": 1,\n  \"LeaveTypeID\": 1,\n  \"StartDate\": \"2026-12-10\",\n  \"EndDate\": \"2026-12-12\",\n  \"Reason\": \"Family event\"\n}" }, "url": "{{baseUrl}}/leave-requests" } },
+        { "name": "List leave requests", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests" } },
+        { "name": "Get leave request", "request": { "method": "GET", "url": "{{baseUrl}}/leave-requests/{{leaveRequestId}}" } },
+        { "name": "Update leave request", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"Status\": \"Approved\"\n}" }, "url": "{{baseUrl}}/leave-requests/{{leaveRequestId}}" } },
+        { "name": "Delete leave request", "request": { "method": "DELETE", "url": "{{baseUrl}}/leave-requests/{{leaveRequestId}}" } }
+      ]
+    },
+    {
+      "name": "Approvals (Bearer token)",
+      "item": [
+        { "name": "Create approval", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"LeaveRequestID\": 1,\n  \"ApproverID\": 1,\n  \"Decision\": \"Approved\",\n  \"Comments\": \"Approved\"\n}" }, "url": "{{baseUrl}}/approvals" } },
+        { "name": "List approvals", "request": { "method": "GET", "url": "{{baseUrl}}/approvals" } },
+        { "name": "Get approval", "request": { "method": "GET", "url": "{{baseUrl}}/approvals/{{approvalId}}" } },
+        { "name": "Update approval", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"Comments\": \"Reviewed\"\n}" }, "url": "{{baseUrl}}/approvals/{{approvalId}}" } },
+        { "name": "Delete approval", "request": { "method": "DELETE", "url": "{{baseUrl}}/approvals/{{approvalId}}" } }
+      ]
+    },
+    {
+      "name": "Notifications (Bearer token)",
+      "item": [
+        { "name": "Create notification", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"EmployeeID\": 1,\n  \"LeaveRequestID\": 1,\n  \"Message\": \"Your leave request was reviewed.\"\n}" }, "url": "{{baseUrl}}/notifications" } },
+        { "name": "List notifications", "request": { "method": "GET", "url": "{{baseUrl}}/notifications" } },
+        { "name": "Get notification", "request": { "method": "GET", "url": "{{baseUrl}}/notifications/{{notificationId}}" } },
+        { "name": "Mark notification read", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"IsRead\": true\n}" }, "url": "{{baseUrl}}/notifications/{{notificationId}}" } },
+        { "name": "Delete notification", "request": { "method": "DELETE", "url": "{{baseUrl}}/notifications/{{notificationId}}" } }
+      ]
+    }
+  ]
+}
